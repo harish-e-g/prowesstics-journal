@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>New Year Puzzle Room | The Prowesstics Journal, January 2027</title>
+<meta name="description" content="Four brain teasers you can turn, tap and trace. The companion page to the January 2027 issue of The Prowesstics Journal, from Prowesstics IT Services, Chennai.">
+<meta property="og:title" content="New Year Puzzle Room | The Prowesstics Journal"><meta property="og:description" content="Four brain teasers you can turn, tap and trace. No login, no tracking, just a pen-and-mind workout.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://harish-e-g.github.io/prowesstics-journal/issue-06/"><meta property="og:image" content="https://harish-e-g.github.io/prowesstics-journal/img/share.png">
+<link rel="icon" href="../img/icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1E2328;font:18px/1.5 Newsreader,Georgia,serif;overflow-x:clip}
+h1,h2,button,.n{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;line-height:1.1}
+h1{font-size:clamp(32px,6vw,48px);margin:0 0 8px}h2{font-size:28px;margin:0 0 8px}p{margin:0 0 14px;max-width:62ch}
+.w{max-width:1080px;margin:auto;padding:36px 18px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center}
+.b{background:#1B45B0;color:#fff}.k{background:#1E2328;color:#fff}.t{background:#EEF2FC}
+button{font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid #1B45B0;background:#fff;color:#1B45B0;cursor:pointer}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #D4AF37;outline-offset:2px}
+button.on{background:#D4AF37;color:#1E2328;border-color:#D4AF37}canvas{width:100%;height:360px;touch-action:none;display:block;cursor:grab}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.s{font:700 19px/1.35 'Bricolage Grotesque',system-ui,sans-serif;min-height:52px;margin:12px 0}
+.h{display:grid;grid-template-columns:repeat(3,64px);gap:8px}.h button{height:56px;padding:0}
+.sh{display:inline-grid;grid-template-columns:repeat(3,24px);gap:3px;margin-right:26px}.sh i{height:24px;border-radius:4px;background:#d4ddf3}.sh i.f{background:#1E2328}.sh i.x{background:#2F7A55}
+input{font:600 20px 'Bricolage Grotesque',system-ui;padding:10px 12px;border-radius:10px;border:0;width:180px;text-transform:uppercase;letter-spacing:3px}
+</style></head><body>
+<div class="w" style="padding-top:18px;padding-bottom:18px"><a href="https://www.prowesstics.com"><img src="../img/prowesstics.png" alt="Prowesstics" style="height:28px;display:block"></a></div><div class="b"><div class="w"><h1>New Year puzzle room</h1><p style="font-size:20px;margin:0">Four teasers to turn, tap and trace. They go with the January 2027 issue of the Prowesstics Journal.</p></div></div>
+<div class="w g"><div><h2>Eight corners, one line</h2><p>Start at A. Tap corners to walk along the edges. Visit all eight, once each, and finish at G, the far corner. Drag to turn the cube.</p><p>There are several ways to do it. How many can you find?</p><div class="s" id="cs" aria-live="polite"></div><div class="row"><button id="cu">Undo</button><button id="cr">Start again</button></div></div><canvas id="cube" tabindex="0" aria-label="A cube you can turn, with corners A to H"></canvas></div>
+<div class="t"><div class="w g"><div><h2>Two shadows, one building</h2><p>Tap a square to stack a block, up to three high. Make both shadows match the targets with as few blocks as you can.</p><div class="h" id="hg"></div><div class="row" style="margin-top:18px"><div><div class="n">From the front</div><div class="sh" id="sf"></div></div><div><div class="n">From the right</div><div class="sh" id="ss"></div></div></div><p style="font-size:16px;margin:0">Dark: target. Green: matched. Pale: empty.</p><div class="s" id="bs" aria-live="polite"></div><button id="br">Clear</button></div><canvas id="blk" tabindex="0" aria-label="Your building in 3D"></canvas></div></div>
+<div class="w"><h2>Make exactly 2027</h2><p>Pick the numbers that add up to 2,027. There are 2,048 possible choices, and only one works.</p><div class="row" id="ng"></div><div class="s" id="ns" aria-live="polite"></div><button id="nr">Clear</button></div>
+<div class="k"><div class="w"><h2>Break a very small lock</h2><p>Each letter became a number (A is 1, B is 2), was cubed, then divided by 85. Only the remainders were sent: <b>8, 28, 49, 59, 59</b>. What was the word?</p><div class="row"><input id="ri" maxlength="8" aria-label="Your word" autocomplete="off"><button id="rb">Check</button></div><div class="s" id="rs" aria-live="polite"></div></div></div>
+<script>{
+const $=i=>document.getElementById(i),BL='#1B45B0';
+function view(c,draw,yaw){const v={y:yaw,p:.5};const r=()=>{const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);v.P=(a,b,e,s)=>{const X=a*Math.cos(v.y)-b*Math.sin(v.y),Y=a*Math.sin(v.y)+b*Math.cos(v.y);return[w/2+X*s,h/2-(e*Math.cos(v.p)-Y*Math.sin(v.p))*s,Y*Math.cos(v.p)+e*Math.sin(v.p)]};draw(x,v,w,h)};
+let o=null,m=0;c.onpointerdown=e=>{o=[e.clientX,e.clientY,v.y,v.p];m=0;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!o)return;const a=e.clientX-o[0],b=e.clientY-o[1];m=Math.max(m,Math.hypot(a,b));v.y=o[2]-a*.01;v.p=Math.max(.12,Math.min(1.3,o[3]+b*.01));r()};c.onpointerup=e=>{o=null;if(m<7&&v.tap){const q=c.getBoundingClientRect();v.tap(e.clientX-q.left,e.clientY-q.top)}};
+c.onkeydown=e=>{const k={ArrowLeft:-.15,ArrowRight:.15}[e.key];if(k){v.y+=k;r();e.preventDefault()}};v.r=r;const ro=new ResizeObserver(r);ro.observe(c);return v}
+/* cube */
+const N='ABDCEFHG',V=[...Array(8)].map((_,i)=>[(i&1)*2-1,(i>>1&1)*2-1,(i>>2&1)*2-1]);let path=[0],found=new Set();let pts=[];
+const cv=view($('cube'),(x,v,w,h)=>{const s=Math.min(w,h)/4;pts=V.map(p=>v.P(...p,s));x.lineCap='round';
+for(let i=0;i<8;i++)for(const k of[1,2,4])if(!(i&k)){x.strokeStyle='#A9B9E6';x.lineWidth=3;x.beginPath();x.moveTo(pts[i][0],pts[i][1]);x.lineTo(pts[i|k][0],pts[i|k][1]);x.stroke()}
+x.strokeStyle='#D4AF37';x.lineWidth=8;x.beginPath();path.forEach((p,i)=>x[i?'lineTo':'moveTo'](pts[p][0],pts[p][1]));x.stroke();
+[...pts.keys()].sort((a,b)=>pts[b][2]-pts[a][2]).reverse().forEach(i=>{const at=path.indexOf(i);x.fillStyle=i==path[path.length-1]?'#D4AF37':at>=0?'#2F7A55':BL;x.beginPath();x.arc(pts[i][0],pts[i][1],19,0,7);x.fill();x.fillStyle=i==path[path.length-1]?'#1E2328':'#fff';x.font='700 17px "Bricolage Grotesque",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(N[i],pts[i][0],pts[i][1]+1)})},.55);
+const say=t=>{$('cs').textContent=t||path.map(i=>N[i]).join(' to ')};
+cv.tap=(a,b)=>{let j=-1,d=30;pts.forEach((p,i)=>{const e=Math.hypot(p[0]-a,p[1]-b);if(e<d){d=e;j=i}});if(j<0)return;const l=path[path.length-1],k=l^j;if(path.includes(j))return say('You have already been to '+N[j]+'.');if(![1,2,4].includes(k))return say('No edge joins '+N[l]+' and '+N[j]+'.');path.push(j);
+if(path.length==8){if(j==7){const n=found.size;found.add(path.join());say(found.size>n?'Route '+found.size+' found. Start again and look for another.':'You found that one before.')}else say('All eight, but you finished at '+N[j]+', not G.')}else say();cv.r()};
+$('cu').onclick=()=>{if(path.length>1)path.pop();say();cv.r()};$('cr').onclick=()=>{path=[0];say();cv.r()};say();
+/* blocks */
+const H=Array(9).fill(0),F=[3,1,2],R=[2,3,1];const bv=view($('blk'),(x,v,w,h)=>{const s=Math.min(w,h)/6.2,q=(p,f)=>{x.fillStyle=f;x.strokeStyle='#fff';x.lineWidth=1.5;x.lineJoin='round';x.beginPath();p.forEach((a,i)=>x[i?'lineTo':'moveTo'](a[0],a[1]));x.closePath();x.fill();x.stroke()},P=(a,b,c)=>v.P(a-1.5,b-1.5,c-1.2,s);
+for(let i=0;i<9;i++){const a=i%3,b=i/3|0;q([P(a,b,0),P(a+1,b,0),P(a+1,b+1,0),P(a,b+1,0)],'#C9D6F6')}
+const f=[];H.forEach((n,i)=>{const a=i%3,b=i/3|0;for(let c=0;c<n;c++)f.push([a,b,c,(a-1)*Math.sin(v.y)+(b-1)*Math.cos(v.y)])});
+const dy=[[1,0],[-1,0],[0,1],[0,-1]];f.sort((p,q)=>p[3]-q[3]||p[2]-q[2]);
+f.forEach(([a,b,c])=>{dy.forEach(([m,n])=>{const z=m*Math.sin(v.y)+n*Math.cos(v.y);if(z>0){const p=m?[[a+(m>0),b],[a+(m>0),b+1]]:[[a,b+(n>0)],[a+1,b+(n>0)]];q([P(...p[0],c),P(...p[1],c),P(...p[1],c+1),P(...p[0],c+1)],m?'#3F68D0':BL)}});q([P(a,b,c+1),P(a+1,b,c+1),P(a+1,b+1,c+1),P(a,b+1,c+1)],'#F0D98C')});
+x.fillStyle='#1E2328';x.font='700 15px "Bricolage Grotesque",sans-serif';x.textAlign='center';let p=P(1.5,3.7,0);x.fillText('front',p[0],p[1]);p=P(3.8,1.5,0);x.fillText('right',p[0],p[1])},.6);
+function shade(id,t,g){$(id).innerHTML=[2,1,0].map(z=>[0,1,2].map(i=>`<i class="${t[i]>z?(g[i]>z?'x':'f'):''}"${g[i]>z&&t[i]<=z?' style="background:#C0392B"':''}></i>`).join('')).join('')}
+function blk(){[...$('hg').children].forEach((b,i)=>{b.textContent=H[i];b.classList.toggle('on',H[i]>0)});const f=[0,1,2].map(c=>Math.max(H[c],H[c+3],H[c+6])),r=[0,1,2].map(k=>Math.max(...H.slice((2-k)*3,(2-k)*3+3))),n=H.reduce((a,b)=>a+b);shade('sf',F,f);shade('ss',R,r);const ok=f.join()==F.join()&&r.join()==R.join();$('bs').textContent=ok?(n==6?'Six blocks. It cannot be done with fewer.':n+' blocks match both shadows. Fewer is possible.'):n+' blocks so far. Red means too tall.';bv.r()}
+for(let i=0;i<9;i++){const b=document.createElement('button');b.setAttribute('aria-label','Row '+(1+(i/3|0))+', column '+(i%3+1));b.onclick=()=>{H[i]=(H[i]+1)%4;blk()};$('hg').append(b)}$('br').onclick=()=>{H.fill(0);blk()};blk();
+/* 2027 */
+const A=[118,138,152,291,325,329,337,424,446,448,490];A.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{b.classList.toggle('on');sum()};$('ng').append(b)});
+function sum(){const t=[...$('ng').querySelectorAll('.on')].reduce((a,b)=>a+ +b.textContent,0);$('ns').textContent=t==2027?'2,027 exactly. Finding it took you a while. Checking it took one sum.':'Total '+t.toLocaleString('en-US')+(t>2027?', over by '+(t-2027):', '+(2027-t).toLocaleString('en-US')+' to go')}
+$('nr').onclick=()=>{$('ng').querySelectorAll('.on').forEach(b=>b.classList.remove('on'));sum()};sum();
+$('rb').onclick=()=>{const v=$('ri').value.trim().toUpperCase();$('rs').textContent=!v?'Type a word first.':v=='BLISS'?'BLISS. You just broke a lock with two digits. Real ones use more than 600.':'Not that one. Cube each letter of your word, divide by 85 and compare.'};$('ri').onkeydown=e=>{if(e.key=='Enter')$('rb').click()};
+}</script><div class="w" style="font-size:16px"><p style="margin:0">The Prowesstics Journal, Vol. I, Issue 06, January 2027. Send your puzzle answers to <a href="mailto:sales@prowesstics.com?subject=Issue%2006%20puzzles">sales@prowesstics.com</a> by January 20. <a href="../">All interactive pages</a></p></div></body></html>
